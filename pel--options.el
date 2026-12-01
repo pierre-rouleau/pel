@@ -15560,8 +15560,9 @@ The `pel-cleanup' command can do that for you."
 (defcustom pel-use-undo-tree nil
   "Control whether PEL uses the undo-tree package.
 
-Be aware that intensive of undo/redo with this package
-may lead to buffer CORRUPTION and LOST DATA! Use with care.
+CAUTION!!
+  Be aware that intensive of undo/redo with this package
+  may lead to buffer CORRUPTION and LOST DATA! Use with care!!
 
 You may want to use `undo-propose' with on Emacs 27 and earlier.
 
@@ -15571,7 +15572,6 @@ turned off."
   :group 'pel-pkg-for-undo
   :type 'boolean
   :safe #'booleanp)
-(pel-put pel-use-undo-tree :also-required-when 'pel-use-indent-tools)
 
 (defcustom pel-use-undo-propose nil
   "Control whether PEL uses the `undo-propose' package.
@@ -16408,7 +16408,6 @@ all buffers for C and C++ in both classic and Tree-Sitter major modes."
   (setq pel-use-helm      t
         pel-use-hydra     t
         pel-use-s         t
-        pel-use-undo-tree t
         pel-use-yafolding t))
 
 (cl-case pel-erlang-xref-engine
@@ -16582,8 +16581,7 @@ all buffers for C and C++ in both classic and Tree-Sitter major modes."
 ;; pel-use-vundo because undo-tree is not robust and may corrupt a buffer and
 ;; also because these other settings provide a better solution and share key
 ;; bindings.
-(when (and (or pel-use-simple-undo pel-use-vundo)
-           (not pel-use-indent-tools))
+(when (or pel-use-simple-undo pel-use-vundo)
   (setq pel-use-undo-tree nil))
 
 (when pel-use-eiffel
