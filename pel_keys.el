@@ -6234,6 +6234,8 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
   (declare-function pel--set-scheme-repl "pel_keys")
 
   ;; Install requested Scheme Family options
+
+  ;; Scheme Geiser IDE
   (when pel-use-geiser
     (pel-ensure-package-elpa geiser from: melpa)
     (pel-autoload-file geiser for:
@@ -6316,6 +6318,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (with-eval-after-load 'geiser-mode
         (pel-soft-require-or-warn geiser-racket))))
 
+  ;; - Quack Scheme Editing Package
   (when pel-use-quack
     ;; I have fixed byte-compiler warnings in quack in a fork of emacsmirror/quack
     ;; Since that repo is read-only I contacted the author and wait for his reply.
@@ -6347,14 +6350,25 @@ Can't load ac-geiser: geiser-repl-mode: %S"
                        quack-pltfile-raw
                        quack-pltfile-quit))
 
-  ;; --------------------------------------------------------------------------
+  ;; - Scheme Language Variants/Implementations
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-s`` : Scheme
   (pel-setup-major-mode scheme :no-ts
     at-init:
     (define-pel-global-prefix pel:for-scheme (kbd "<f11> SPC C-s C-s"))
-    (pel--lisp-languages-map-for pel:for-scheme))
+    (pel--lisp-languages-map-for pel:for-scheme)
 
-  ;; --------------------------------------------------------------------------
+    ;; On macOS, support the Apple Sandbox Profile Language (SBPL) files
+    ;; This was originally called Seatbelt.
+    ;; It's best to not use Geiser to scan these files because Geiser will
+    ;; pick up an implementation based on the content of the file; forms will
+    ;; force one implementation, otehr forms will force others.
+
+    (when pel-system-is-macos-p
+      ;; Use a Scheme mode without Geiser (which would prompt for implementation)
+      (pel-set-auto-mode pel-scheme-sbpl-mode for: ".sb")))
+
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-z`` : Chez
   (when pel-use-chez
     (pel-setup-major-mode chez :no-ts
@@ -6364,7 +6378,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (define-key pel:for-chez "z"         'pel-chez-repl)
       (define-key pel:for-chez (kbd "C-l") 'pel-clear-scheme-repl-buffer)))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-i`` : Chibi
   (when pel-use-chibi
     (pel-setup-major-mode chibi :no-ts
@@ -6374,7 +6388,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (define-key pel:for-chibi "z"         'pel-chibi-repl)
       (define-key pel:for-chibi (kbd "C-l") 'pel-clear-scheme-repl-buffer)))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-k`` : Chicken
   (when pel-use-chicken
     (pel-setup-major-mode chicken :no-ts
@@ -6384,7 +6398,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (define-key pel:for-chicken "z"         'pel-chicken-repl)
       (define-key pel:for-chicken (kbd "C-l") 'pel-clear-scheme-repl-buffer)))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-b`` : Gambit
   ;; Note: PEL ensures that pel-use-gambit is set when pel-use-gerbil is set.
   (when pel-use-gambit
@@ -6404,7 +6418,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (unless pel-use-gerbil
         (pel--set-scheme-repl pel-gambit-repl))))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-e`` : Gerbil
   ;; IMPORTANT: this code must be located AFTER the code that supports Gambit.
   (when pel-use-gerbil
@@ -6433,7 +6447,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       ;; Visit identified TAGS files
       (pel-visit-tags pel-gerbil-base-tags)))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-b`` : Guile
   (when pel-use-guile
     (pel-setup-major-mode guile :no-ts
@@ -6443,7 +6457,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (define-key pel:for-guile "z"         'pel-guile-repl)
       (define-key pel:for-guile (kbd "C-l") 'pel-clear-scheme-repl-buffer)))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-m`` : Mit-Scheme
   (when pel-use-mit-scheme
     (pel-setup-major-mode  mit-scheme :no-ts
@@ -6453,7 +6467,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (define-key pel:for-mit-scheme "z"         'pel-mit-scheme-repl)
       (define-key pel:for-mit-scheme (kbd "C-l") 'pel-clear-scheme-repl-buffer)))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-r`` : Racket
   ;; IMPORTANT: This must be done *after* the processing of Scheme.  See note in
   ;; the Scheme section.
@@ -6473,17 +6487,17 @@ Can't load ac-geiser: geiser-repl-mode: %S"
       (pel-delete-from-auto-mode-alist 'racket-mode)
       (eval-when-compile
         (defconst pel--racket-file-patterns
-          '(".rkt"      ; Standard Racket source file
-            ".rktd"     ; Racket Data file
-            ".rktl"     ; Racket Library/Load file
-            ".zuo"      ; Zuo Racket script files
+          '(".rkt"                      ; Standard Racket source file
+            ".rktd"                     ; Racket Data file
+            ".rktl"                     ; Racket Library/Load file
+            ".zuo"                      ; Zuo Racket script files
             ".zuo.in")))
       (pel-set-auto-mode racket-mode for: pel--racket-file-patterns)
       ;; Activate Speedbar support
       (when pel-use-speedbar
         (pel-add-speedbar-for pel--racket-file-patterns))))
 
-  ;; --------------------------------------------------------------------------
+  ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-h`` : Scsh
   (when pel-use-scsh
     (pel-setup-major-mode scsh :no-ts
