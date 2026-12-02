@@ -6354,6 +6354,7 @@ Can't load ac-geiser: geiser-repl-mode: %S"
   ;; ------------------
   ;; - Function Keys - <f11> - Prefix ``<f11> SPC C-s C-s`` : Scheme
   (pel-setup-major-mode scheme :no-ts
+    features: scheme
     at-init:
     (define-pel-global-prefix pel:for-scheme (kbd "<f11> SPC C-s C-s"))
     (pel--lisp-languages-map-for pel:for-scheme)
