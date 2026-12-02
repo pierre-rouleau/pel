@@ -2,7 +2,7 @@
 
 ;; Created   : Saturday, June 26 2021.
 ;; Author    : Pierre Rouleau <prouleau001@gmail.com>
-;; Time-stamp: <2026-05-11 22:53:12 EDT, updated by Pierre Rouleau>
+;; Time-stamp: <2026-12-02 16:11:15 EST, updated by Pierre Rouleau>
 
 ;; This file is part of the PEL package.
 ;; This file is not part of GNU Emacs.
@@ -148,7 +148,22 @@ See `pel-chez-repl' for complete description."
              (string= (file-name-nondirectory scheme-program-name)
                       (file-name-nondirectory pel-gerbil-repl)))
     (gambit-inferior-mode)))
+
+
+;; ---------------------------------------------------------------------------
+;; Apple Sandbox Profile Language (SBPL) file support
+;; --------------------------------------------------
+
+(defvar geiser-mode-auto-p)             ; variable declared in geiser code.
+
+;;-pel-autoload
+(defun pel-scheme-sbpl-mode ()
+  "Open Apple Sandbox Profile files in `scheme-mode' without Geiser."
+  (interactive)
+  (let ((geiser-mode-auto-p nil))
+    (scheme-mode)))
+
 ;;; --------------------------------------------------------------------------
-(provide 'pel-scheme)
+    (provide 'pel-scheme)
 
 ;;; pel-scheme.el ends here

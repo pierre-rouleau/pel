@@ -975,7 +975,8 @@ Argument FOR: just a required separator keyword to make code look better."
     pel-guile-repl
     pel-mit-scheme-repl
     pel-racket-repl
-    pel-scsh-repl)
+    pel-scsh-repl
+    pel-scheme-sbpl-mode)
   (pel-autoload-function "pel-scheme" for:
     pel--set-scheme-repl
     pel--gambit-inferior-mode-for-gerbil)
