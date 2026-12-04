@@ -1640,8 +1640,9 @@ Your version of Emacs does not support dynamic module.")))
   (pel-eval-after-load sh-script
     ;; iedit seems to work fine in sh-mode now.
     ;; [:todo 2025-09-25, by Pierre Rouleau: remove after longer test period]
-    ;; (require 'pel-iedit-modes-support)
-    ;; (add-hook 'sh-mode-hook #'pel-iedit-enhance-sh)
+    (require 'pel-iedit-modes-support)
+    (declare-function pel-iedit-enhance-sh "pel-iedit-modes-support" ())
+    (add-hook 'sh-mode-hook #'pel-iedit-enhance-sh)
     )
   (pel-eval-after-load tcl
     (pel-soft-require-or-warn pel-iedit-modes-support

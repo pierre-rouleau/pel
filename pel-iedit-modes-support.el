@@ -2,7 +2,7 @@
 
 ;; Created   : Monday, April 18 2022.
 ;; Author    : Pierre Rouleau <prouleau001@gmail.com>
-;; Time-stamp: <2026-03-13 23:42:27 EDT, updated by Pierre Rouleau>
+;; Time-stamp: <2026-12-04 15:46:13 EST, updated by Pierre Rouleau>
 
 ;; This file is part of the PEL package.
 ;; This file is not part of GNU Emacs.
@@ -110,37 +110,41 @@ only one portion of a Perl symbol separated by \"::\"."
 ;; Note: code disabled since it seems that iedit now works fine in sh-mode.
 ;;       Kept commented out for now.
 
-;; (defun pel--fix-sh-syntax-for-iedit (function &rest args)
-;;   "Activate iedit extension for the sh-mode."
-;;   (when (boundp 'sh-mode-syntax-table)
-;;     ;; Modify the sh syntax table during text search operation.
-;;     (modify-syntax-entry ?/ "." sh-mode-syntax-table)
-;;     (modify-syntax-entry ?: "." sh-mode-syntax-table)
-;;     (modify-syntax-entry ?. "." sh-mode-syntax-table)
-;;     (modify-syntax-entry ?+ "." sh-mode-syntax-table)
-;;
-;;     ;; Then execute iedit operation.  Return its value
-;;     (apply function args)))
-;;
-;; (defun pel--restore-sh-syntax (function &rest args)
-;;   "Deactivate iedit extension for the sh-mode."
-;;   (when (boundp 'sh-mode-syntax-table)
-;;     ;; Execute iedit operation, remember its result.
-;;     (let ((result (apply function args)))
-;;       ;; Restore sh syntax table
-;;       (modify-syntax-entry ?/ "_" sh-mode-syntax-table)
-;;       (modify-syntax-entry ?: "_" sh-mode-syntax-table)
-;;       (modify-syntax-entry ?. "_" sh-mode-syntax-table)
-;;       (modify-syntax-entry ?+ "_" sh-mode-syntax-table)
-;;
-;;       ;; return iedit function result
-;;       result)))
-;;
-;; (defun pel-iedit-enhance-sh ()
-;;   "Fix sh syntax table during iedit to allow proper parsing in `sh-mode'."
-;;   (advice-add 'iedit-default-occurrence :around #'pel--fix-sh-syntax-for-iedit)
-;;   (advice-add 'iedit-start :around #'pel--fix-sh-syntax-for-iedit)
-;;   (advice-add 'iedit-done  :around #'pel--restore-sh-syntax))
+(defun pel--fix-sh-syntax-for-iedit (function &rest args)
+  "Activate iedit extension for the sh-mode."
+  (when (boundp 'sh-mode-syntax-table)
+    ;; Modify the sh syntax table during text search operation.
+    (modify-syntax-entry ?% "." sh-mode-syntax-table)
+    (modify-syntax-entry ?: "." sh-mode-syntax-table)
+    (modify-syntax-entry ?/ "." sh-mode-syntax-table)
+    (modify-syntax-entry ?: "." sh-mode-syntax-table)
+    (modify-syntax-entry ?. "." sh-mode-syntax-table)
+    (modify-syntax-entry ?+ "." sh-mode-syntax-table)
+
+    ;; Then execute iedit operation.  Return its value
+    (apply function args)))
+
+(defun pel--restore-sh-syntax (function &rest args)
+  "Deactivate iedit extension for the sh-mode."
+  (when (boundp 'sh-mode-syntax-table)
+    ;; Execute iedit operation, remember its result.
+    (let ((result (apply function args)))
+      ;; Restore sh syntax table
+      (modify-syntax-entry ?% "_" sh-mode-syntax-table)
+      (modify-syntax-entry ?: "_" sh-mode-syntax-table)
+      (modify-syntax-entry ?/ "_" sh-mode-syntax-table)
+      (modify-syntax-entry ?: "_" sh-mode-syntax-table)
+      (modify-syntax-entry ?. "_" sh-mode-syntax-table)
+      (modify-syntax-entry ?+ "_" sh-mode-syntax-table)
+
+      ;; return iedit function result
+      result)))
+
+(defun pel-iedit-enhance-sh ()
+  "Fix sh syntax table during iedit to allow proper parsing in `sh-mode'."
+  (advice-add 'iedit-default-occurrence :around #'pel--fix-sh-syntax-for-iedit)
+  (advice-add 'iedit-start :around #'pel--fix-sh-syntax-for-iedit)
+  (advice-add 'iedit-done  :around #'pel--restore-sh-syntax))
 
 ;; ---------------------------------------------------------------------------
 ;; -- TCL Editing
