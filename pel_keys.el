@@ -1650,6 +1650,10 @@ Your version of Emacs does not support dynamic module.")))
       (add-hook 'tcl-mode-hook #'pel-iedit-enhance-tcl))))
 
 ;; ---------------------------------------------------------------------------
+;;** Toggle dash and underscore
+;;   --------------------------
+(define-key pel: (kbd "M--") 'pel-swap-hyphen-underscore-at-point)
+
 ;;** smart-dash
 ;;   ----------
 (when pel-use-smart-dash

@@ -1192,7 +1192,8 @@ Argument FOR: just a required separator keyword to make code look better."
     pel-toggle-sentence-end
     pel-show-text-modes
     pel-upcase-letter
-    pel-downcase-letter)
+    pel-downcase-letter
+    pel-swap-hyphen-underscore-at-point)
 
   ;; pel-undo loading is directly controlled by pel-init
   ;; by the logic inside pel_keys.el

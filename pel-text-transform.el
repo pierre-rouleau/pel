@@ -47,13 +47,18 @@
 ;;
 ;; Call hierarchy:
 ;;
-;;  - pel-capitalize-first-letter
-;;  * pel-capitalize-word-or-region
-;;  * pel-upcase-word-or-region
-;;  * pel-downcase-word-or-region
-;;    - pel-casechg-word-or-region
-;;  * pel-upcase-letter
-;;  * pel-downcase-letter
+;;  - `pel-capitalize-first-letter'
+;;  * `pel-capitalize-word-or-region'
+;;  * `pel-upcase-word-or-region'
+;;  * `pel-downcase-word-or-region'
+;;    - `pel-casechg-word-or-region'
+;;  * `pel-upcase-letter'
+;;  * `pel-downcase-letter'
+;;  * `pel-toggle-sentence-end'
+;;    - `pel--sentence-end-description'
+;;  * `pel-show-text-modes'
+;;  * `pel-swap-hyphen-underscore-at-point'
+
 
 (defun pel-capitalize-first-letter (text)
   "Return TEXT string with first letter capitalized."
@@ -311,6 +316,31 @@ With negative N: convert that many letters before point."
            (pel--sentence-end-description)
            paragraph-start
            paragraph-separate))
+
+;; ---------------------------------------------------------------------------
+;; Specialized text transformation
+
+;;-pel-autoload
+(defun pel-swap-hyphen-underscore-at-point ()
+  "Swap hyphens and underscores in the function name at point."
+  (interactive)
+  (let ((bounds (bounds-of-thing-at-point 'symbol)))
+    (if (not bounds)
+        (user-error "No function name at point")
+      (let* ((beg (car bounds))
+             (end (cdr bounds))
+             (orig-offset (- (point) beg))
+             (name (buffer-substring-no-properties beg end))
+             (swapped (replace-regexp-in-string
+                       "[_-]"
+                       (lambda (m) (if (string= m "_") "-" "_"))
+                       name
+                       t t)))
+        (save-excursion
+          (goto-char beg)
+          (delete-region beg end)
+          (insert swapped))
+        (goto-char (+ beg orig-offset))))))
 
 ;; -----------------------------------------------------------------------------
 (provide 'pel-text-transform)
