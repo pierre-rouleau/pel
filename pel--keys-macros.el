@@ -2,7 +2,7 @@
 
 ;; Created   : Tuesday, September  1 2020.
 ;; Author    : Pierre Rouleau <prouleau001@gmail.com>
-;; Time-stamp: <2026-10-28 15:01:02 EDT, updated by Pierre Rouleau>
+;; Time-stamp: <2026-12-17 10:40:01 EST, updated by Pierre Rouleau>
 
 ;; This file is part of the PEL package.
 ;; This file is not part of GNU Emacs.
@@ -597,6 +597,7 @@ Return the manual PDF file name."
     (,(kbd "<f11> SPC C-s C-r") "pl-racket"        pel-pkg-for-racket  ,(cons 'racket pel--scheme-groups) )
     (,(kbd "<f11> SPC C-s C-h") "pl-scsh-scheme"   pel-pkg-for-scsh    ,pel--scheme-groups)
 
+    ([f11 32 ?$]     "pl-shen"          pel-pkg-for-shen        shen)
     ([f11 32 ?7]     "pl-seed7"         pel-pkg-for-seed7       seed7)
     ([f11 32 ?Z]     "pl-sh"            pel-pkg-for-sh-scripting ,pel--sh-scripting-groups)
     ([f11 32 ?:]     "pl-smalltalk"     pel-pkg-for-smalltalk   smalltalk-mode)
@@ -1028,6 +1029,7 @@ stored inside the doc/pdf directory.")
     ("racket"              [f11 32 19 18])
     ("scsh"                [f11 32 19 8])
     ;;
+    ("shen"                [f11 32 ?$])
     ("seed7"               [f11 32 ?7])
     ;; shells and terminals
     ("sh"                  [f11 32 ?Z])
@@ -1391,6 +1393,7 @@ There should be no key binding!" keyseq))
     ("scsh"             . "pl-scsh-scheme")
     ;;
     ("sh"               . "pl-sh")
+    ("shen"             . "pl-shen")
     ("seed7"            . "pl-seed7")
     ("smalltalk"        . "pl-smalltalk")
     ("swift"            . "pl-swift")

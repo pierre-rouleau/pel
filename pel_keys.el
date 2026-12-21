@@ -2393,6 +2393,7 @@ can't bind negative-argument to C-_ and M-_"
 ;;  .       - APL
 ;;  :       - Smalltalk
 ;;  #       - FYPP - Fortran Python Pre-Processor
+;;  $       - Shen            - Lisp/Prolog
 ;;  0       - ssh-authorized-keys-mode
 ;;  1       - ssh-known-host-mode
 ;;  2       - Modula2
@@ -6182,6 +6183,38 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
         (define-key map (kbd "<f6> <up>")    'seed7-beg-of-defun)
         (define-key map (kbd "<f6> <down>")  'seed7-end-of-defun)
         (define-key map (kbd "<f6> <right>") 'seed7-beg-of-next-defun)))))
+
+;; ---------------------------------------------------------------------------
+;;** Shen Programming Language Support
+;;   ---------------------------------
+;; - Function Keys - <f11> - Prefix ``<f11> SPC $`` :
+(when pel-use-shen
+  (pel-setup-major-mode shen :no-ts
+    at-init:
+    (pel-install-github-files "pierre-rouleau/shen-mode/master"
+                              '("shen-mode.el"
+                                "inf-shen.el"))
+    (pel-autoload-file shen-mode for: shen-mode)
+
+    ;; Shen source code files
+    (pel-set-auto-mode shen-mode for: ".shen")
+    ;; KLambda: the minimal lisp-like intermediate language that Shen compiles
+    ;; to before targeting a host runtime
+    (pel-set-auto-mode lisp-mode for: ".kl")
+
+    (define-pel-global-prefix pel:for-shen (kbd "<f11> SPC $"))
+
+
+    after-feature-load:
+    (load-library "inf-shen"))
+
+  (when pel-use-shen-elisp
+    (pel-install-github-files "pierre-rouleau/shen-elisp/master"
+                              '("shen-primitives.el"
+                                "shen-elisp.el"
+                                "shen-elisp-ffi.el"
+                                "shen-overlays.el"
+                                "shen-repl.el"))))
 
 ;; ---------------------------------------------------------------------------
 ;;** Smalltalk  Programming Language Support
