@@ -179,6 +179,7 @@
 ;;         - pel-pkg-for-lua
 ;;         - pel-pkg-for-m4
 ;;         - pel-pkg-for-modula-2
+;;         - pel-pkg-for-mojo (future)
 ;;         - pel-pkg-for-nim
 ;;         - pel-pkg-for-objc
 ;;         - pel-pkg-for-ocaml
@@ -197,6 +198,7 @@
 ;;         - pel-pkg-for-sh-scripting
 ;;           - pel-sh-script-skeleton-control
 ;;         - pel-pkg-for-seed7
+;;         - pel-pkg-for-shen
 ;;         - pel-pkg-for-smalltalk
 ;;         - pel-pkg-for-swift
 ;;         - pel-pkg-for-sql
@@ -13696,6 +13698,72 @@ Do not enter lambda expressions."
   :type 'string)
 
 ;; - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;; Shen Language Support
+;; ---------------------
+
+(defgroup pel-pkg-for-shen nil
+  "PEL Shen language support."
+  :group 'pel-pkg-for-software-programming-languages
+  :link `(url-link :tag "Shen PDF" ,(pel-pdf-file-url "pl-shen")))
+
+(defcustom pel-use-shen nil
+  "Control whether PEL supports the Shen Programming Language Development."
+  :group 'pel-pkg-for-shen
+  :link '(url-link :tag "My shen-mode fork used by PEL"
+                   "https://github.com/pierre-rouleau/shen-mode")
+  :link '(url-link :tag "GNU Elpa shen-mode"
+                   "https://elpa.gnu.org/packages/shen-mode.html")
+  :link '(url-link :tag "shen-mode @ GitHub"
+                   "https://github.com/eschulte/shen-mode")
+  :type 'boolean
+  :safe #'booleanp)
+(pel-put pel-use-shen :package-is
+         '(quote ((utils . shen-mode)
+                  (utils . inf-shen))))
+
+(defcustom pel-shen-activates-minor-modes nil
+  "List of *local* minor-modes automatically activated for Shen buffers.
+Enter *local* minor-mode activating function symbols.
+Do not enter lambda expressions."
+  :group 'pel-pkg-for-shen
+  :type '(repeat function))
+
+(defcustom pel-shen-tab-width 4
+  "Column width display rendering of hard tab for shen buffers.
+
+PEL stores this in `tab-width' when opening shen buffers.
+
+This does *NOT* control the indentation in shen
+files, it only controls the column width display rendering of hard tabs
+in buffers and tab stop positions for commands such as `tab-to-tab-stop'."
+  :group 'pel-pkg-for-shen
+  :type 'integer
+  :safe 'pel-indent-valid-p)
+
+(defcustom pel-shen-use-tabs nil
+  "Value of `indent-tabs-mode' for editing shen files.
+- If set to nil: only spaces are used for indentation.
+- If set to t: hard tabs are used when possible."
+  :group 'pel-pkg-for-shen
+  :type 'boolean
+  :safe #'booleanp)
+
+(defcustom pel-use-shen-elisp nil
+  "Control whether PEL supports the Shen Elisp package."
+  :group 'pel-pkg-for-shen
+  :link '(url-link :tag "shen-elisp @ Github"
+                   "https://github.com/pierre-rouleau/shen-elisp")
+  :type 'boolean
+  :safe #'booleanp)
+(pel-put pel-use-shen-elisp :requires 'pel-use-shen)
+(pel-put pel-use-shen-elisp :package-is
+         '(quote ((utils . shen-primitives)
+                  (utils . shen-elisp)
+                  (utils . shen-elisp-ffi)
+                  (utils . shen-overlays)
+                  (utils . shen-repl))))
+
+;; - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ;; Smalltalk Language Support
 ;; --------------------------
 (defgroup pel-pkg-for-smalltalk nil
@@ -16599,6 +16667,9 @@ all buffers for C and C++ in both classic and Tree-Sitter major modes."
 
 (when pel-activate-appt-notification
   (setq pel-use-org t))
+
+(when pel-use-shen-elisp
+  (setq pel-use-shen t))
 
 ;; ---------------------------------------------------------------------------
 (provide 'pel--options)

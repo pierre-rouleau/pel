@@ -26,6 +26,7 @@ The complete list of PEL PDF files is:
 #. `-pel-key-maps.pdf`_
 #. `-pel-pdf-Licence.pdf`_
 #. `abbreviations.pdf`_
+#. `ai.pdf`_
 #. `align.pdf`_
 #. `all-pl.pdf`_
 #. `asciidoc.pdf`_
@@ -34,12 +35,12 @@ The complete list of PEL PDF files is:
 #. `bookmarks.pdf`_
 #. `buffers.pdf`_
 #. `build-tools.pdf`_
+#. `calendar.pdf`_
 #. `case-conversion.pdf`_
 #. `changelog.pdf`_
 #. `closing-suspending.pdf`_
 #. `cmd/ls.pdf`_
 #. `cmd/ssh.pdf`_
-#. `calendar.pdf`_
 #. `comments.pdf`_
 #. `compilation-mode.pdf`_
 #. `completion-input-availability.pdf`_
@@ -50,6 +51,7 @@ The complete list of PEL PDF files is:
 #. `customize.pdf`_
 #. `cut-paste.pdf`_
 #. `cwl.pdf`_
+#. `dbml.pdf`_
 #. `diff-merge.pdf`_
 #. `display-buffer.pdf`_
 #. `display-lines.pdf`_
@@ -260,6 +262,7 @@ The complete list of PEL PDF files is:
 .. _-pel-key-maps.pdf:                                     pel-table-based-documentation1/-pel-key-maps.pdf
 .. _-pel-pdf-Licence.pdf:                                  pel-table-based-documentation1/-pel-pdf-Licence.pdf
 .. _abbreviations.pdf:                                     pel-table-based-documentation1/abbreviations.pdf
+.. _ai.pdf:                                                pel-table-based-documentation1/ai.pdf
 .. _align.pdf:                                             pel-table-based-documentation1/align.pdf
 .. _all-pl.pdf:                                            pel-table-based-documentation1/all-pl.pdf
 .. _asciidoc.pdf:                                          pel-table-based-documentation1/asciidoc.pdf
@@ -268,12 +271,12 @@ The complete list of PEL PDF files is:
 .. _bookmarks.pdf:                                         pel-table-based-documentation1/bookmarks.pdf
 .. _buffers.pdf:                                           pel-table-based-documentation1/buffers.pdf
 .. _build-tools.pdf:                                       pel-table-based-documentation1/build-tools.pdf
+.. _calendar.pdf:                                          pel-table-based-documentation1/calendar.pdf
 .. _case-conversion.pdf:                                   pel-table-based-documentation1/case-conversion.pdf
 .. _changelog.pdf:                                         pel-table-based-documentation1/changelog.pdf
 .. _closing-suspending.pdf:                                pel-table-based-documentation1/closing-suspending.pdf
 .. _cmd/ls.pdf:                                            pel-table-based-documentation1/cmd/ls.pdf
 .. _cmd/ssh.pdf:                                           pel-table-based-documentation1/cmd/ssh.pdf
-.. _calendar.pdf:                                          pel-table-based-documentation1/calendar.pdf
 .. _comments.pdf:                                          pel-table-based-documentation1/comments.pdf
 .. _compilation-mode.pdf:                                  pel-table-based-documentation1/compilation-mode.pdf
 .. _completion-input-availability.pdf:                     pel-table-based-documentation1/completion-input-availability.pdf
@@ -284,6 +287,7 @@ The complete list of PEL PDF files is:
 .. _customize.pdf:                                         pel-table-based-documentation1/customize.pdf
 .. _cut-paste.pdf:                                         pel-table-based-documentation1/cut-paste.pdf
 .. _cwl.pdf:                                               pel-table-based-documentation1/cwl.pdf
+.. _dbml.pdf:                                              pel-table-based-documentation1/dbml.pdf
 .. _diff-merge.pdf:                                        pel-table-based-documentation1/diff-merge.pdf
 .. _display-buffer.pdf:                                    pel-table-based-documentation1/display-buffer.pdf
 .. _display-lines.pdf:                                     pel-table-based-documentation1/display-lines.pdf

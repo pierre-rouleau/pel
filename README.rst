@@ -22,15 +22,15 @@ PEL -- Pragmatic Emacs Leverage
    :alt: Package Quickstart
    :target: https://github.com/pierre-rouleau/pel#quickst
 
-.. image:: https://img.shields.io/badge/PEL_Managed_Packages-381-teal
+.. image:: https://img.shields.io/badge/PEL_Managed_Packages-386-teal
    :alt: Managed Packages
    :target: `➣ Automatic Download, Installation and Setup of External Packages`_
 
-.. image:: https://img.shields.io/badge/PEL_User_Options-428-teal
+.. image:: https://img.shields.io/badge/PEL_User_Options-433-teal
    :alt: User Options
    :target: `➣ Customization Driven Package Management & Configuration`_
 
-.. image:: https://img.shields.io/badge/PEL_Commands-751-teal
+.. image:: https://img.shields.io/badge/PEL_Commands-761-teal
    :alt: PEL Commands
    :target: https://github.com/pierre-rouleau/pel#pel-convenience-commands
 
@@ -38,7 +38,7 @@ PEL -- Pragmatic Emacs Leverage
    :alt: PEL Hydras
    :target: https://github.com/pierre-rouleau/pel#pel-convenience-commands
 
-.. image:: https://img.shields.io/badge/PDF_Files-225-blue
+.. image:: https://img.shields.io/badge/PDF_Files-227-blue
    :alt: PDF Files
    :target: https://pierre-rouleau.github.io/pel/pel-table-based-documentation1/-index.pdf
 
@@ -76,7 +76,7 @@ or `update it`_ [#update]_ ! Leave `feedback in the discussion`_ if you wish.
 Essentially PEL extends plain vanilla Emacs 26.3 and later, works on GUI Emacs
 and terminal-based Emacs (with working key bindings) and provides:
 
-- **Unified, Cohesive Command Interface**: with 751 additional key-bound
+- **Unified, Cohesive Command Interface**: with 761 additional key-bound
   commands, several of which provide glue logic between features to increase
   cohesion and simplify usage.
 - **Extended Vanilla Emacs Key Bindings** keeps the vanilla Emacs key bindings
@@ -152,7 +152,7 @@ and terminal-based Emacs (with working key bindings) and provides:
     enough to run for this open-source project.
 
 - **Integrates external packages, control their installation** by
-  customization. Supports 381 external packages from multiple sources:
+  customization. Supports 386 external packages from multiple sources:
 
   - `GNU Elpa`_ and `MELPA`_ elpa-compliant sites, `quelpa`_ installs from
     source,
@@ -223,7 +223,7 @@ and terminal-based Emacs (with working key bindings) and provides:
   - Also see the document titled `Using tree-sitter with Emacs and PEL`_ which
     describes how to setup your environment to use the tree-sitter based modes,
 
-- **225 Extensive Topic-organized Reference Quick Sheet PDFs**  (see `PEL PDF
+- **227 Extensive Topic-organized Reference Quick Sheet PDFs**  (see `PEL PDF
   Tables`_ below).
 
 - **Many Command Line Tools** comes with PEL: the `shell scripts`_ to start
@@ -485,7 +485,7 @@ PEL supports fast startup in Emacs 26.3 and later.
   - the improvement of behaviour of several major and minor modes,
   - the use of the features provided by PEL.
 
-- PEL provides a large number (428) of customizable user options to control all
+- PEL provides a large number (433) of customizable user options to control all
   this and provides several commands to access the customization buffers and
   help commands that generate reports in ``*Help*`` like buffers listing
   relevant user-options and providing quick access to their customization.
@@ -583,7 +583,7 @@ packages, etc.
 -----------------------------------------------------------------
 
 - In normal mode, PEL controls the download, installation, configuration and
-  activation of **381** *top-level* [#externp]_ external packages through the
+  activation of **386** *top-level* [#externp]_ external packages through the
   use of easy-to-setup customization user-options that have a name that start
   with the "``pel-use-``" prefix.
 
@@ -619,7 +619,7 @@ packages, etc.
 PEL PDF Tables
 ~~~~~~~~~~~~~~
 
-PEL provides **225** `topic oriented PDF quick-reference tables`_ [#doc]_,
+PEL provides **227** `topic oriented PDF quick-reference tables`_ [#doc]_,
 each heavily color-coded and hyperlinked to each other, to Emacs manuals and
 their sections, to external packages and other public resources.  This is a
 unique approach in the Emacs world; it complements Emacs' excellent `help and
@@ -752,7 +752,7 @@ Topic Specific Documents
 ➣ PEL Convenience Commands
 --------------------------
 
-- PEL provides 751 extra commands or more.  PEL commands extend the packages
+- PEL provides 761 extra commands or more.  PEL commands extend the packages
   it supports and provides some of its own features.  Some commands are only
   available for a given OS, most are accessible in every OS.
 - When the ``pel-use-hydra`` user-option is turned on, PEL provides 12
@@ -862,7 +862,7 @@ Notes
 
 
 .. [#externp] An external package may have dependencies.  The dependencies are also
-              installed. PEL currently provides access to 381 top-level external packages.
+              installed. PEL currently provides access to 386 top-level external packages.
               The actual number of packages is larger when counting their
               dependencies (currently 48 extra packages installed as dependencies).
               From within PEL execute the **pel-package-info**
@@ -883,7 +883,7 @@ Notes
             On my 2023 Apple Silicon Mac Studio computer I get terminal based
             Emacs 30.2 Emacs init-time of about 0.16 seconds with 341 of the
             422 PEL user options active, 587 loaded files and 612 Emacs
-            features, where 193 Emacs packages are explicitly selected and 751
+            features, where 193 Emacs packages are explicitly selected and 761
             PEL commands loaded.  You can see a screenshot of the report PEL
             generates in the ``*pel-package-info*`` report for it `here`_.
 
@@ -948,7 +948,7 @@ Notes
               The command detects the key sequence and the context to
               identify which PEL PDF to open.
 
-              PEL currently implements 751 interactive commands.  Some are
+              PEL currently implements 761 interactive commands.  Some are
               always loaded.  Several are auto-loaded when needed.  This count
               excludes the number of template commands that are dynamically constructed
               and loaded only for major modes, such as Erlang, that support
