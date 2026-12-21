@@ -6206,7 +6206,13 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
 
 
     after-feature-load:
-    (load-library "inf-shen"))
+    (condition-case err
+        (load-library "inf-shen")
+      (error
+       (display-warning
+        'pel-use-shen
+        (format "Could not load inf-shen: %s" (error-message-string err))
+        :warning))))
 
   (when pel-use-shen-elisp
     (pel-install-github-files "pierre-rouleau/shen-elisp/master"
