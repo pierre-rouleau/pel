@@ -6220,7 +6220,8 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                                 "shen-elisp.el"
                                 "shen-elisp-ffi.el"
                                 "shen-overlays.el"
-                                "shen-repl.el"))))
+                                "shen-repl.el"))
+    (pel-autoload-file shen-repl for: shen/repl)))
 
 ;; ---------------------------------------------------------------------------
 ;;** Smalltalk  Programming Language Support
