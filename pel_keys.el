@@ -6212,7 +6212,17 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
        (display-warning
         'pel-use-shen
         (format "Could not load inf-shen: %s" (error-message-string err))
-        :warning))))
+        :warning)))
+
+
+    when-buffer-opens:
+    (setq-local imenu-case-fold-search nil)
+    (setq-local imenu-generic-expression
+                '(("Functions" "^[ \t]*(define[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1)
+                  ("Macros"    "^[ \t]*(defmacro[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1)
+                  ("Prolog"    "^[ \t]*(defprolog[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1)
+                  ("Grammars"  "^[ \t]*(defcc[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1)
+                  ("Datatypes" "^[ \t]*(datatype[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1))))
 
   (when pel-use-shen-elisp
     (pel-install-github-files "pierre-rouleau/shen-elisp/master"
