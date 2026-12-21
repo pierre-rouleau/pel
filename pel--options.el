@@ -13717,7 +13717,9 @@ Do not enter lambda expressions."
                    "https://github.com/eschulte/shen-mode")
   :type 'boolean
   :safe #'booleanp)
-(pel-put pel-use-shen :package-is :in-utils)
+(pel-put pel-use-shen :package-is
+         '(quote ((utils . shen-mode)
+                  (utils . inf-shen))))
 
 (defcustom pel-shen-activates-minor-modes nil
   "List of *local* minor-modes automatically activated for Shen buffers.
@@ -13754,7 +13756,12 @@ in buffers and tab stop positions for commands such as `tab-to-tab-stop'."
   :type 'boolean
   :safe #'booleanp)
 (pel-put pel-use-shen-elisp :requires 'pel-use-shen)
-(pel-put pel-use-shen_elisp :package-is :in-utils)
+(pel-put pel-use-shen-elisp :package-is
+         '(quote ((utils . shen-primitives)
+                  (utils . shen-elisp)
+                  (utils . shen-elisp-ffi)
+                  (utils . shen-overlays)
+                  (utils . shen-repl))))
 
 ;; - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ;; Smalltalk Language Support

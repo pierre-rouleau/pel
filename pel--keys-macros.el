@@ -2,7 +2,7 @@
 
 ;; Created   : Tuesday, September  1 2020.
 ;; Author    : Pierre Rouleau <prouleau001@gmail.com>
-;; Time-stamp: <2026-12-17 10:40:01 EST, updated by Pierre Rouleau>
+;; Time-stamp: <2026-12-21 11:28:15 EST, updated by Pierre Rouleau>
 
 ;; This file is part of the PEL package.
 ;; This file is not part of GNU Emacs.
@@ -1625,6 +1625,7 @@ Return nil if nothing found."
     ("racket"      . "racket-custom")
     ("rainbow"     . "rainbow-mode")
     ("rfc-mode-group" . "rfc-mode")
+    ("shen"        . "shen-mode")
     ("ffip"        . "find-file-in-project")
     ("wc"          . "wc-mode")
     ("writegood"   . "writegood-mode")
