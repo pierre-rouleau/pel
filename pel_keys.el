@@ -6194,7 +6194,12 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
     (pel-install-github-files "pierre-rouleau/shen-mode/master"
                               '("shen-mode.el"
                                 "inf-shen.el"))
-    (pel-autoload-file shen-mode for: shen-mode)
+    (pel-autoload-file shen-mode for:
+                       shen-mode
+                       shen-mode-beginning-of-next-def
+                       shen-mode-beginning-of-previous-def
+                       shen-mode-to-name-of-next-def
+                       shen-mode-to-name-of-previous-def)
 
     ;; Shen source code files
     (pel-set-auto-mode shen-mode for: ".shen")
@@ -6204,6 +6209,17 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
 
     (define-pel-global-prefix pel:for-shen (kbd "<f11> SPC $"))
 
+    (pel--lisp-languages-map-for pel:for-shen)
+
+    ;; Override the Lisp defun searches with Shen define searches.
+    (define-key pel:for-shen (kbd "<M-down>")
+                'shen-mode-beginning-of-next-def)
+    (define-key pel:for-shen (kbd "<M-up>")
+                'shen-mode-beginning-of-previous-def)
+    (define-key pel:for-shen (kbd "<C-M-down>")
+                'shen-mode-to-name-of-next-def)
+    (define-key pel:for-shen (kbd "<C-M-up>")
+                'shen-mode-to-name-of-previous-def)
 
     after-feature-load:
     (condition-case err
