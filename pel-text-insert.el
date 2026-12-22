@@ -293,7 +293,7 @@ The `format-time-string' format used is controlled by the
 
 ;;-pel-autoload
 (defun pel-insert-date-dot-time (&optional utc)
-  "Insert current date.time in YYMMDD.hhmm format at point.
+  "Insert current date.time in YYYYMMDD.hhmm format at point.
 Local by default, UTC if \\[universal-argument] prefix used."
   (interactive "*P")
   (insert (format-time-string "%Y%m%d.%H%M" nil (not (null utc)))))
