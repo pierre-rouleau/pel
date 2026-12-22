@@ -3701,7 +3701,7 @@ Used as specified in `pel-todo-note-text'")
 ;; There are 11 date/time insertion commands. Ten of these commands support
 ;; user-specified text format and the ISO-8601 text format.  The user-selected
 ;; format are specified by the following customization variables.
-;; The Date.Time format is fixed to "YYMMDD.hhmm".
+;; The Date.Time format is fixed to "YYYYMMDD.hhmm".
 
 ;; Format               |  Date only  | Date & Week-day | Date & Time    | Date, Week-day & Time
 ;; ————————————————-————|-——————————-—|————————————————-|————————————————|——————————————————————
