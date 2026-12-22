@@ -1,6 +1,7 @@
 PEL -- Pragmatic Emacs Leverage --  NEWS         -*- org -*-
 
 * New in Version 0.4.2 (under development):
+- Add *pel-insert-date-dot-time* command, bound to ~<f11> i .~, that inserts the current date in the YYYYMMDD.hhmm format at point.
 - Add support for the Shen programming language when *pel-use-shen* is turned on.
   Also add support for shen-elisp, a Shen REPL implemented in pure Emacs Lisp, when *pel-use-shen-elisp* is turned on.
 - Add *pel-swap-hyphen-underscore-at-point*, bound to ~<f11> M--~, that swaps the hyphens to underscore (and vice versa) in the symbol at point.

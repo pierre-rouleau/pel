@@ -1172,6 +1172,7 @@ Argument FOR: just a required separator keyword to make code look better."
     pel-insert-date-wkd
     pel-insert-date-wkd-short
     pel-insert-date-time
+    pel-insert-date-dot-time
     pel-insert-date-wkd-time
     pel-insert-date-wkd-time-short
     pel-insert-iso-date

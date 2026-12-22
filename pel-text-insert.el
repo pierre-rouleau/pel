@@ -26,7 +26,7 @@
 ;; This file holds a set of functions that insert generic text inside file
 ;; buffers.
 ;;
-;; The commands ('*') and functions ('-') provided are the following:
+;; The commands ('*') and functions ('-') provided are:
 ;;
 ;; * `pel-insert-line'
 ;; * `pel-insert-dirname-wtilde'
@@ -38,6 +38,7 @@
 ;; * `pel-insert-date-wkd'
 ;; * `pel-insert-date-wkd-short'
 ;; * `pel-insert-date-time'
+;; * `pel-insert-date-dot-time'
 ;; * `pel-insert-date-wkd-time'
 ;; * `pel-insert-date-wkd-time-short'
 ;; * `pel-insert-iso-date'
@@ -289,6 +290,13 @@ The `format-time-string' format used is controlled by the
 `pel-date-time-format' custom variable."
   (interactive "*P")
   (insert (format-time-string pel-date-time-format nil (not (null utc)))))
+
+;;-pel-autoload
+(defun pel-insert-date-dot-time (&optional utc)
+  "Insert current date.time in YYMMDD.hhmm format at point.
+Local by default, UTC if \\[universal-argument] prefix used."
+  (interactive "*P")
+  (insert (format-time-string "%Y%m%d.%H%M" nil (not (null utc)))))
 
 ;;-pel-autoload
 (defun pel-insert-date-wkd-time (&optional utc)
