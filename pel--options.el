@@ -3698,14 +3698,18 @@ Used as specified in `pel-todo-note-text'")
 ;; Date/time insertion format selection
 ;; ------------------------------------
 ;;
-;; There are 8 date/time insertion commands. Each of these commands support
+;; There are 11 date/time insertion commands. Ten of these commands support
 ;; user-specified text format and the ISO-8601 text format.  The user-selected
 ;; format are specified by the following customization variables.
+;; The Date.Time format is fixed to "YYYYMMDD.hhmm".
 
 ;; Format               |  Date only  | Date & Week-day | Date & Time    | Date, Week-day & Time
 ;; ————————————————-————|-——————————-—|————————————————-|————————————————|——————————————————————
 ;; User-selected format | <f11> i d   | <f11> i D       | <f11> i t      | <f11> i T
+;; short format         |             | <f11> i C-d     |                | <f11> i C-t
 ;; ISO-8601 format      | <f11> i M-d | <f11> i M-D     | <f11> i M-t    | <f11> i M-T
+;; Date.time            |             |                 | <f11> i .      |
+
 
 (defgroup pel-date-time-insertion nil
   "Customization of date and time insertion.

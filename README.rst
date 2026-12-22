@@ -30,7 +30,7 @@ PEL -- Pragmatic Emacs Leverage
    :alt: User Options
    :target: `➣ Customization Driven Package Management & Configuration`_
 
-.. image:: https://img.shields.io/badge/PEL_Commands-761-teal
+.. image:: https://img.shields.io/badge/PEL_Commands-762-teal
    :alt: PEL Commands
    :target: https://github.com/pierre-rouleau/pel#pel-convenience-commands
 
@@ -76,7 +76,7 @@ or `update it`_ [#update]_ ! Leave `feedback in the discussion`_ if you wish.
 Essentially PEL extends plain vanilla Emacs 26.3 and later, works on GUI Emacs
 and terminal-based Emacs (with working key bindings) and provides:
 
-- **Unified, Cohesive Command Interface**: with 761 additional key-bound
+- **Unified, Cohesive Command Interface**: with 762 additional key-bound
   commands, several of which provide glue logic between features to increase
   cohesion and simplify usage.
 - **Extended Vanilla Emacs Key Bindings** keeps the vanilla Emacs key bindings
@@ -752,7 +752,7 @@ Topic Specific Documents
 ➣ PEL Convenience Commands
 --------------------------
 
-- PEL provides 761 extra commands or more.  PEL commands extend the packages
+- PEL provides 762 extra commands or more.  PEL commands extend the packages
   it supports and provides some of its own features.  Some commands are only
   available for a given OS, most are accessible in every OS.
 - When the ``pel-use-hydra`` user-option is turned on, PEL provides 12
@@ -883,7 +883,7 @@ Notes
             On my 2023 Apple Silicon Mac Studio computer I get terminal based
             Emacs 30.2 Emacs init-time of about 0.16 seconds with 341 of the
             422 PEL user options active, 587 loaded files and 612 Emacs
-            features, where 193 Emacs packages are explicitly selected and 761
+            features, where 193 Emacs packages are explicitly selected and 762
             PEL commands loaded.  You can see a screenshot of the report PEL
             generates in the ``*pel-package-info*`` report for it `here`_.
 
@@ -948,7 +948,7 @@ Notes
               The command detects the key sequence and the context to
               identify which PEL PDF to open.
 
-              PEL currently implements 761 interactive commands.  Some are
+              PEL currently implements 762 interactive commands.  Some are
               always loaded.  Several are auto-loaded when needed.  This count
               excludes the number of template commands that are dynamically constructed
               and loaded only for major modes, such as Erlang, that support
