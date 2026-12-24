@@ -6239,14 +6239,18 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                   ("Grammars"  "^[ \t]*(defcc[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1)
                   ("Datatypes" "^[ \t]*(datatype[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1))))
 
-  (when pel-use-shen-elisp
+  (declare-function pel--shen-reset-needed-p "pel-shen" ())
+  (when (and pel-use-shen-elisp
+             (not (pel--shen-reset-needed-p)))
     (pel-install-github-files "pierre-rouleau/shen-elisp/master"
-                              '("shen-primitives.el"
+                              '("shen-elisp-primitives.el"
                                 "shen-elisp.el"
                                 "shen-elisp-ffi.el"
-                                "shen-overlays.el"
-                                "shen-repl.el"))
-    (pel-autoload-file shen-repl for: shen/repl)))
+                                "shen-elisp-overlays.el"
+                                "shen-elisp-repl.el"))
+    (autoload 'shen/repl "shen-elisp-repl" nil :interactive)
+    ;; (pel-autoload-file shen-elisp-repl for: shen/repl)
+    ))
 
 ;; ---------------------------------------------------------------------------
 ;;** Smalltalk  Programming Language Support

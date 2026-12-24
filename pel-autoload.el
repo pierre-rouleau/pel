@@ -1215,6 +1215,9 @@ Argument FOR: just a required separator keyword to make code look better."
       pel-setup-with-quickstart
       pel-setup-no-quickstart))
 
+  (pel-autoload-function "pel-shen" for:
+    pel--shen-reset-needed-p)
+
   (pel-autoload "pel-setup-base" for:
     pel-setup-info)
 
