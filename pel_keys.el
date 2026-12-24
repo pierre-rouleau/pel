@@ -6248,7 +6248,9 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                                 "shen-elisp-ffi.el"
                                 "shen-elisp-overlays.el"
                                 "shen-elisp-repl.el"))
-    (pel-autoload-file shen-elisp-repl for: shen/repl)))
+    (autoload 'shen/repl "shen-elisp-repl" nil :interactive)
+    ;; (pel-autoload-file shen-elisp-repl for: shen/repl)
+    ))
 
 ;; ---------------------------------------------------------------------------
 ;;** Smalltalk  Programming Language Support
