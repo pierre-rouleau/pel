@@ -2270,17 +2270,14 @@ can't bind negative-argument to C-_ and M-_"
 
   (when pel-use-yasnippet-snippets
     (pel-ensure-package-elpa yasnippet-snippets from: melpa)
-    (eval-after-load 'yasnippet
-      '(pel--start-yasnippet-snippets))
-    (pel-autoload-file yasnippet-snippets for:
-                       yasnippet-snippets-initialize))
+    (with-eval-after-load 'yasnippet
+      (require 'yasnippet-snippets)))
 
   (pel-ensure-package-elpa yasnippet from: melpa)
   (pel-autoload-file yasnippet for:
                      yas-global-mode
                      yas-minor-mode)
-  (when (and (not pel-use-yasnippet-snippets)
-             (eq pel-use-yasnippet 'use-from-start))
+  (when (eq pel-use-yasnippet 'use-from-start)
     (run-with-idle-timer 4 nil (function pel--start-yasnippet))))
 
 ;; ---------------------------------------------------------------------------
@@ -3823,14 +3820,16 @@ MODE must be a symbol."
       (define-key pel:for-clojure "c" 'cider-connect)
       (define-key pel:for-clojure "C" 'cider-connect-cljs))
 
-    ;; Activate Yasnippets for Clojure if requested.
-    ;; Load the package when Yasnippet starts.
-    (when (and  pel-use-clojure-snippets
-                pel-use-yasnippet)
+    ;; Load the Clojure snippets when Yasnippet is available.
+    (when (and pel-use-clojure-snippets
+               pel-use-yasnippet)
       (pel-ensure-package-elpa clojure-snippets from: melpa)
-      (pel-autoload-file clojure-snippets for:
-                         yas-global-mode
-                         yas-minor-mode))
+      (with-eval-after-load 'yasnippet
+        (unless (require 'clojure-snippets nil 'noerror)
+          (display-warning
+           'pel-use-clojure-snippets
+           "Could not load clojure-snippets."
+           :warning))))
 
     (when pel-use-clj-refactor
       (pel-ensure-package-elpa clj-refactor from: melpa))
@@ -4091,11 +4090,20 @@ d-mode not added to ac-modes!"
                          exunit-verify
                          exunit-toggle-file-and-test
                          exunit-toggle-file-and-test-other-window))
+
     (when pel-use-elixir-lsp
-      (pel-ensure-package-elpa lsp-elixir from: melpa)
-      (pel-autoload-file lsp-elixir for: elixir-mode)
-      (declare-function lsp "lsp-mode" (&optional arg))
-      (add-hook 'elixir-mode-hook #'lsp))
+      (pel-ensure-package-elpa lsp-mode from: melpa)
+
+      (defun pel--elixir-start-lsp ()
+        "Load the Elixir LSP client and start LSP in the current buffer."
+        (require 'lsp-mode)
+        (require 'lsp-elixir)
+        (declare-function lsp "lsp-mode" (&optional arg))
+        (lsp))
+      (declare-function pel--elixir-start-lsp "pel_keys" ())
+
+      (add-hook 'elixir-mode-hook    #'pel--elixir-start-lsp)
+      (add-hook 'elixir-ts-mode-hook #'pel--elixir-start-lsp))
 
     when-buffer-opens:
     ;; 6- Activate Elixir setup.
@@ -6249,12 +6257,7 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                                 "shen-elisp-ffi.el"
                                 "shen-elisp-overlays.el"
                                 "shen-elisp-repl.el"))
-    ;; (autoload 'shen/repl "shen-elisp-repl" nil :interactive)
-    (message "shen/repl before autoload: %S"
-         (when (fboundp 'shen/repl)
-           (symbol-function 'shen/repl)))
-    (pel-autoload-file shen-elisp-repl for: shen/repl)
-    ))
+    (pel-autoload-file shen-elisp-repl for: shen/repl)))
 
 ;; ---------------------------------------------------------------------------
 ;;** Smalltalk  Programming Language Support
@@ -7258,10 +7261,17 @@ Compatible Tree-Sitter grammar for systemverilog is not available.%s"
   ;; https://orgmode.org/manual/Activation.html#Activation :
   (pel-autoload-file org for:
                      org-mode
-                     org-indent-mode
-                     org-store-link
-                     org-capture
                      org-switchb)
+  (pel-autoload-file org-indent for:
+                     org-indent-mode)
+  (pel-autoload-file org-capture for:
+                     org-capture)
+
+  ;; Preserve Org's own autoload when it exists.
+  ;; Loading org.el also supplies org-store-link in the bundled Org
+  ;; versions checked for Emacs 26.3 through 30.2.
+  (unless (fboundp 'org-store-link)
+    (autoload 'org-store-link "org" nil t))
 
   (defvar pel--org-agenda-startup-timer nil
     "One-shot timer for the deferred Agenda startup attempt.")
@@ -7337,7 +7347,7 @@ Compatible Tree-Sitter grammar for systemverilog is not available.%s"
       (org-clock-auto-clockout-insinuate))
     ;; Add global keys that are useful from everywhere but
     ;; only when an org-mode buffer has been opened.
-    (global-set-key (kbd "C-c l") #'org-store-link)
+    (global-set-key (kbd "C-c l") 'org-store-link)
 
     ;; Add easy-to use F12 key bindings for org commands.
     (define-key pel:for-org-mode (kbd "RET")   'org-insert-todo-heading-respect-content)
