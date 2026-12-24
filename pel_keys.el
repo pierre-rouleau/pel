@@ -6239,7 +6239,9 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                   ("Grammars"  "^[ \t]*(defcc[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1)
                   ("Datatypes" "^[ \t]*(datatype[ \t\r\n]+\\([^ \t\r\n()]+\\)" 1))))
 
-  (when pel-use-shen-elisp
+  (declare-function pel--shen-reset-needed-p "pel-shen" ())
+  (when (and pel-use-shen-elisp
+             (not (pel--shen-reset-needed-p)))
     (pel-install-github-files "pierre-rouleau/shen-elisp/master"
                               '("shen-elisp-primitives.el"
                                 "shen-elisp.el"

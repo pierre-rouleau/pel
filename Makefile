@@ -3,7 +3,7 @@
 # Copyright (C) 2020-2026 by Pierre Rouleau
 
 # Author: Pierre Rouleau <prouleau001@gmail.com>
-# Last Modified Time-stamp: <2026-10-27 14:57:51 EDT, updated by Pierre Rouleau>
+# Last Modified Time-stamp: <2026-12-24 08:56:17 EST, updated by Pierre Rouleau>
 # Keywords: packaging, build-control
 
 # This file is part of the PEL package
@@ -335,6 +335,7 @@ EL_FILES := pel--base.el \
 		pel-setup.el \
 		pel-sh.el \
 		pel-shell.el \
+		pel-shen.el \
 		pel-skels-c.el \
 		pel-skels-clisp.el \
 		pel-skels-cpp.el \
@@ -1040,6 +1041,7 @@ pel-setup-base.elc:       pel--base.elc pel--options.elc pel-ccp.elc pel-custom.
 pel-setup.elc:            pel--base.elc pel--options.elc pel-custom.elc pel-list.elc pel-package.elc pel-elpa.elc pel-setup-base.elc pel-setup-27.elc
 pel-sh.elc:               pel--base.elc
 pel-shell.elc:            pel--options.elc
+pel-shen.elc:             pel--options.elc pel-elpa.elc
 pel-skels-c.elc:          pel--base.elc pel--options.elc pel--macros.elc pel-prompt.elc pel-list.elc pel-skels.elc pel-tempo.elc pel-text-insert.elc pel-uuid.elc
 pel-skels-clisp.elc:      pel--options.elc pel-text-insert.elc pel-prompt.elc pel-tempo.elc pel-skels.elc
 pel-skels-cpp.elc:        pel--base.elc pel--options.elc pel-prompt.elc pel-text-insert.elc pel-uuid.elc pel-tempo.elc pel-skels.elc pel-skels-c.elc
