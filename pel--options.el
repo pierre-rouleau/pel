@@ -13761,11 +13761,11 @@ in buffers and tab stop positions for commands such as `tab-to-tab-stop'."
   :safe #'booleanp)
 (pel-put pel-use-shen-elisp :requires 'pel-use-shen)
 (pel-put pel-use-shen-elisp :package-is
-         '(quote ((utils . shen-primitives)
+         '(quote ((utils . shen-elisp-primitives)
                   (utils . shen-elisp)
                   (utils . shen-elisp-ffi)
-                  (utils . shen-overlays)
-                  (utils . shen-repl))))
+                  (utils . shen-elisp-overlays)
+                  (utils . shen-elisp-repl))))
 
 ;; - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ;; Smalltalk Language Support
