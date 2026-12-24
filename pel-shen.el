@@ -2,7 +2,7 @@
 
 ;; Created   : Thursday, December 24 2026.
 ;; Author    : Pierre Rouleau <prouleau001@gmail.com>
-;; Time-stamp: <2026-12-24 09:02:26 EST, updated by Pierre Rouleau>
+;; Time-stamp: <2026-12-24 09:10:15 EST, updated by Pierre Rouleau>
 
 ;; This file is part of the PEL package.
 ;; This file is not part of GNU Emacs.
@@ -125,7 +125,7 @@ native compilation caches."
        'pel-use-shen-elisp
        (concat
         "Shen Elisp installation needs attention!\n"
-        "An old Shen Elisp file remains.  Please delete:\n\n"
+        "An old Shen Elisp file remains. Check:\n\n"
         (mapconcat (lambda (problem) (concat "  - " problem))
                    (nreverse problems) "\n")
         "\n\nIf a directory could not be inspected, fix that error and retry. "
