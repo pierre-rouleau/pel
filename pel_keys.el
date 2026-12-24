@@ -6241,12 +6241,12 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
 
   (when pel-use-shen-elisp
     (pel-install-github-files "pierre-rouleau/shen-elisp/master"
-                              '("shen-primitives.el"
+                              '("shen-elisp-primitives.el"
                                 "shen-elisp.el"
                                 "shen-elisp-ffi.el"
-                                "shen-overlays.el"
-                                "shen-repl.el"))
-    (pel-autoload-file shen-repl for: shen/repl)))
+                                "shen-elisp-overlays.el"
+                                "shen-elisp-repl.el"))
+    (pel-autoload-file shen-elisp-repl for: shen/repl)))
 
 ;; ---------------------------------------------------------------------------
 ;;** Smalltalk  Programming Language Support
