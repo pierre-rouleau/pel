@@ -2254,6 +2254,8 @@ can't bind negative-argument to C-_ and M-_"
   (defun pel--start-yasnippet-snippets ()
     "Activate yasnippet and the yasnippet-snippets globally."
     (load-library "yasnippet-snippets")
+    (when (fboundp 'yasnippet-snippets-initialize)
+      (yasnippet-snippets-initialize))
     (pel--start-yasnippet))
   (declare-function pel--start-yasnippet-snippets "pel_keys")
 
@@ -2268,11 +2270,10 @@ can't bind negative-argument to C-_ and M-_"
 
   (when pel-use-yasnippet-snippets
     (pel-ensure-package-elpa yasnippet-snippets from: melpa)
+    (eval-after-load 'yasnippet
+      '(pel--start-yasnippet-snippets))
     (pel-autoload-file yasnippet-snippets for:
-                       yas-global-mode
-                       yas-minor-mode)
-    (when (eq pel-use-yasnippet 'use-from-start)
-      (run-with-idle-timer 4 nil (function pel--start-yasnippet-snippets))))
+                       yasnippet-snippets-initialize))
 
   (pel-ensure-package-elpa yasnippet from: melpa)
   (pel-autoload-file yasnippet for:
@@ -6248,8 +6249,11 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                                 "shen-elisp-ffi.el"
                                 "shen-elisp-overlays.el"
                                 "shen-elisp-repl.el"))
-    (autoload 'shen/repl "shen-elisp-repl" nil :interactive)
-    ;; (pel-autoload-file shen-elisp-repl for: shen/repl)
+    ;; (autoload 'shen/repl "shen-elisp-repl" nil :interactive)
+    (message "shen/repl before autoload: %S"
+         (when (fboundp 'shen/repl)
+           (symbol-function 'shen/repl)))
+    (pel-autoload-file shen-elisp-repl for: shen/repl)
     ))
 
 ;; ---------------------------------------------------------------------------
