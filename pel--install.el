@@ -2,7 +2,7 @@
 
 ;; Created   : Thursday, March 12 2026.
 ;; Author    : Pierre Rouleau <prouleau001@gmail.com>
-;; Time-stamp: <2026-11-03 12:26:15 EST, updated by Pierre Rouleau>
+;; Time-stamp: <2026-12-24 13:03:52 EST, updated by Pierre Rouleau>
 
 ;; This file is part of the PEL package.
 ;; This file is not part of GNU Emacs.
@@ -994,30 +994,28 @@ file and file extension placed in the list and still use efficient code."
 ;; ---------------------------------------------------------------------------
 
 (defmacro pel-autoload-file (fname for: &rest commands)
-  "Schedule the autoloading of FNAME for specified COMMANDS.
-FNAME is either a string or an unquoted symbol.
-The autoload is generated only when the command is not already bound.
-Argument FOR: just a required separator keyword to make code look better.
+  "Schedule interactive autoloads from FNAME for COMMANDS.
 
-The macro also generates a `declare-function' for each function in
-COMMANDS preventing byte-compiler warnings on code referencing these
-functions."
+FNAME is a string or an unquoted symbol.  Replace an existing
+autoload if it names a different file.  Preserve matching
+autoloads and existing function definitions.
+
+FOR: is a separator.  Generate a `declare-function' form for
+each command."
   (declare (indent 0))
   (ignore for:)
-  (let ((fname     (if (stringp fname) fname (symbol-name fname)))
-        (decl-fcts ()))
+  (let ((fname (if (stringp fname) fname (symbol-name fname)))
+        (decl-fcts nil))
     (dolist (fct commands)
       (push `(declare-function ,fct ,fname) decl-fcts))
-    (if (> (length commands) 1)
-        `(progn
-           (dolist (fct (quote (,@commands)))
-             (unless (fboundp fct)
-               (autoload fct ,fname nil :interactive)))
-           ,@decl-fcts)
-      `(progn
-         (unless (fboundp (quote ,@commands))
-           (autoload (quote ,@commands) ,fname nil :interactive))
-         ,@decl-fcts))))
+    `(progn
+       (dolist (fct ',commands)
+         (let ((current (and (fboundp fct) (symbol-function fct))))
+           (when (or (not (fboundp fct))
+                     (and (autoloadp current)
+                          (not (equal (nth 1 current) ,fname))))
+             (autoload fct ,fname nil :interactive))))
+       ,@decl-fcts)))
 
 ;; --
 (defmacro pel-declare-file (fname defines: &rest commands)
