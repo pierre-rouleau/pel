@@ -2019,7 +2019,7 @@ can't bind negative-argument to C-_ and M-_"
 (when pel-use-helm
   (pel-ensure-package-elpa helm from: melpa)
   (pel-ensure-package-elpa helm-core from: melpa)
-  (pel-autoload-file helm for: helm-mode)
+  (pel-autoload-file helm-mode for: helm-mode)
   (pel-eval-after-load helm
     (defvar helm-map)                   ; prevent byte-compiler warning
     ;; <tab> or C-i are mapped to helm-select-action.  Use C-M-i to run
@@ -2271,7 +2271,11 @@ can't bind negative-argument to C-_ and M-_"
   (when pel-use-yasnippet-snippets
     (pel-ensure-package-elpa yasnippet-snippets from: melpa)
     (with-eval-after-load 'yasnippet
-      (require 'yasnippet-snippets)))
+      (unless (require 'yasnippet-snippets nil 'noerror)
+        (display-warning
+         'pel-use-yasnippet-snippets
+         "Could not load yasnippet-snippets."
+         :warning))))
 
   (pel-ensure-package-elpa yasnippet from: melpa)
   (pel-autoload-file yasnippet for:
@@ -2882,10 +2886,10 @@ can't bind negative-argument to C-_ and M-_"
                      c-hungry-delete-backwards
                      c-hungry-delete-forward
                      c-toggle-auto-newline
-                     pel-c-toggle-comment-style
                      c-toggle-electric-state
                      c-toggle-hungry-state
                      c-toggle-syntactic-indentation)
+  (pel-autoload-file pel-cc for: pel-c-toggle-comment-style)
 
   (defun pel--map-cc-for (prefix
                           setup-prefix
@@ -8509,11 +8513,10 @@ to pel-use-helm-descbinds"
 ;;* Spell Check - <f11> $
 ;; - Function Keys - <f11> - Prefix ``<f11> $`` :
 
-;; popup is used in Terminal mode for spell check menu,
-;; and must be available when pel-spell-init is called.
+;; Install popup for the terminal spell-check menu.
 (when (pel-emacs-is-a-tty-p)
   (pel-ensure-package-elpa popup from: melpa)
-  (pel-autoload-file popup for: pel-spell-init))
+  (autoload 'pel-spell-init "pel-spell"))
 
 (define-pel-global-prefix pel:spell (kbd "<f11> $"))
 ;;
@@ -11853,8 +11856,8 @@ See `flyspell-auto-correct-previous-word' for more info."
                      dumb-jump-go-prompt
                      dumb-jump-quick-look
                      dumb-jump-back
-                     dumb-jump-xref-activate
-                     pel-xref-toggle-dumb-jump-mode)
+                     dumb-jump-xref-activate)
+  (pel-autoload-file pel-xref for: pel-xref-toggle-dumb-jump-mode)
 
   (define-pel-global-prefix pel:dumb-jump (kbd "<f11> X D"))
 
