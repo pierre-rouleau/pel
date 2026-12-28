@@ -13765,7 +13765,8 @@ in buffers and tab stop positions for commands such as `tab-to-tab-stop'."
                   (utils . shen-elisp)
                   (utils . shen-elisp-ffi)
                   (utils . shen-elisp-overlays)
-                  (utils . shen-elisp-repl))))
+                  (utils . shen-elisp-repl)
+                  (utils . shen-elisp-batch))))
 
 ;; - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ;; Smalltalk Language Support
