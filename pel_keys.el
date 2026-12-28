@@ -6260,7 +6260,8 @@ See lsp-keymap-prefix and pel-activate-f9-for-greek user-options."))
                                 "shen-elisp.el"
                                 "shen-elisp-ffi.el"
                                 "shen-elisp-overlays.el"
-                                "shen-elisp-repl.el"))
+                                "shen-elisp-repl.el"
+                                "shen-elisp-batch.el"))
     (pel-autoload-file shen-elisp-repl for: shen/repl)))
 
 ;; ---------------------------------------------------------------------------
